@@ -1,0 +1,16 @@
+** sch_path: /foss/designs/Analog_design/funintegrator/xschem/funintegrator.sch
+.SUBCKT funintegrator VDD VSS integrate_out v1_inv v2_inv v3_inv
+*.PININFO VDD:B VSS:B v1_inv:I integrate_out:O v2_inv:I v3_inv:I
+XR3 v1_inv net3 VSS sky130_fd_pr__res_xhigh_po_5p73 L=0.71625 mult=1 m=1
+XM7 net1 net4 VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1 nf=1 m=1
+XM8 integrate_out net2 VSS GND sky130_fd_pr__nfet_05v0_nvt L=0.9 W=1 nf=1 m=1
+XM1 net4 net4 VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1 nf=1 m=1
+XM3 integrate_out VSS net1 VDD sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1 nf=1 m=1
+XM2 net2 net3 net1 VDD sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1 nf=1 m=1
+XM4 net2 net2 VSS GND sky130_fd_pr__nfet_05v0_nvt L=0.9 W=1 nf=1 m=1
+XR2 net3 integrate_out VSS sky130_fd_pr__res_xhigh_po_5p73 L=9.05 mult=1 m=1
+XR4 v2_inv net3 VSS sky130_fd_pr__res_xhigh_po_5p73 L=1.4325 mult=1 m=1
+XR5 v3_inv net3 VSS sky130_fd_pr__res_xhigh_po_5p73 L=2.865 mult=1 m=1
+XR6 net4 VSS VSS sky130_fd_pr__res_xhigh_po_5p73 L=2.865 mult=1 m=1
+XC1 integrate_out net3 sky130_fd_pr__cap_mim_m3_1 W=25 L=25 m=4
+.ENDS
